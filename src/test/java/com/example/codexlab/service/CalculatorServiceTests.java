@@ -17,6 +17,17 @@ class CalculatorServiceTests {
 	}
 
 	@Test
+	void addsZeroToZeroAndToANegativeInteger() {
+		int negative = -4;
+
+		int zeroSum = calculator.add(0, 0);
+		int negativeSum = calculator.add(0, negative);
+
+		assertEquals(0, zeroSum);
+		assertEquals(negative, negativeSum);
+	}
+
+	@Test
 	void addsIntegersAtTheLimitsOfIntRange() {
 		int upperNeighbor = Integer.MAX_VALUE - 1;
 		int lowerNeighbor = Integer.MIN_VALUE + 1;
@@ -123,6 +134,19 @@ class CalculatorServiceTests {
 
 		assertEquals(1, equalDividendQuotient);
 		assertEquals(0, smallerMagnitudeQuotient);
+	}
+
+	@Test
+	void dividesByMaximumIntAtTheMagnitudeBoundary() {
+		int divisor = Integer.MAX_VALUE;
+
+		int equalDividendQuotient = calculator.divide(Integer.MAX_VALUE, divisor);
+		int smallerDividendQuotient = calculator.divide(Integer.MAX_VALUE - 1, divisor);
+		int minimumDividendQuotient = calculator.divide(Integer.MIN_VALUE, divisor);
+
+		assertEquals(1, equalDividendQuotient);
+		assertEquals(0, smallerDividendQuotient);
+		assertEquals(-1, minimumDividendQuotient);
 	}
 
 	@Test

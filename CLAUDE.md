@@ -66,6 +66,7 @@ Respond in Japanese. In the final report, list modified files, summarize changes
 ## Coding rules
 - Follow existing Java conventions.
 - Use constructor injection.
+- Write Javadoc comments for classes and methods (including test classes and methods). Describe the purpose and use @param, @return, and @throws where applicable. Add Javadoc to existing code you touch that lacks it.
 - Keep controllers thin.
 - Put business logic in service classes.
 - Do not change public APIs without approval.

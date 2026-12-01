@@ -29,6 +29,12 @@ There is no separate linter configured.
   - `java-test/` — workflow for creating/running JUnit tests (see `references/junit-guidelines.md`). Follow it when asked to create, improve, or investigate tests.
   - `pr-review/` — workflow for PR review (findings with severity High/Medium/Low, file/location, evidence, suggested fix).
 - `tools/mcp/server.py` — read-only Python MCP server (`springboot-lab`) exposing `inspect_maven_project` (reads `pom.xml` metadata).
+  - Registered for Claude Code as `springbootLab` in `.mcp.json` with paths relative to the repository root, so start Claude Code from the repository root.
+  - The virtual environment is not committed. Create it once (Python 3.12+):
+    ```bash
+    python3 -m venv tools/mcp/.venv
+    tools/mcp/.venv/bin/pip install -r tools/mcp/requirements.txt
+    ```
 - `.github/workflows/`:
   - `maven-ci.yml` — runs `clean verify` on Java 21 (Temurin) for pushes/PRs to `main`.
   - `codex-review.yml` — security-hardened Codex PR review: an `authorize` job gates on same-repo, non-draft, non-bot, write-permission authors; `review` checks out the trusted **base** commit and fetches the PR head only as a git ref (never checked out or executed), then runs `openai/codex-action` read-only; `comment` posts/updates a single marked bot comment, skipping stale SHAs. Preserve these trust boundaries when editing it.

@@ -9,6 +9,7 @@
 ## Coding rules
 - Follow existing Java conventions.
 - Use constructor injection.
+- Write Javadoc comments for classes and methods (including test classes and methods). Describe the purpose and use @param, @return, and @throws where applicable.
 - Keep controllers thin.
 - Put business logic in service classes.
 - Do not change public APIs without approval.

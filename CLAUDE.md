@@ -36,6 +36,7 @@ There is no separate linter configured.
 ## Project rules (from AGENTS.md)
 
 - Use constructor injection; follow existing Java conventions (tab indentation).
+- Write Javadoc comments for classes and methods (including test classes/methods): describe purpose, `@param`, `@return`, and `@throws` where applicable. Add Javadoc to existing code you touch that lacks it.
 - Do not change public APIs or add dependencies without approval.
 - Write JUnit 5 tests for new business logic covering normal, boundary, and exception cases (Arrange-Act-Assert, descriptive names, `assertThrows` for exceptions, avoid unnecessary mocks and Spring context startup).
 - When writing tests, do not change production code unless requested. Never delete failing tests to make the build pass.

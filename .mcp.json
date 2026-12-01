@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "springbootLab": {
+      "type": "stdio",
+      "command": "tools/mcp/.venv/bin/python",
+      "args": [
+        "tools/mcp/server.py"
+      ],
+      "env": {}
+    }
+  }
+}

@@ -25,7 +25,7 @@ class CalculatorServiceTests {
 	}
 
 	/**
-	 * 結果がちょうど {@code int} の上限・下限になる加算を検証する。
+	 * 0 同士、および 0 と負の整数の加算結果を検証する。
 	 */
 	@Test
 	void addsZeroToZeroAndToANegativeInteger() {
@@ -38,6 +38,9 @@ class CalculatorServiceTests {
 		assertEquals(negative, negativeSum);
 	}
 
+	/**
+	 * 結果がちょうど {@code int} の上限・下限になる加算を検証する。
+	 */
 	@Test
 	void addsIntegersAtTheLimitsOfIntRange() {
 		int upperNeighbor = Integer.MAX_VALUE - 1;
@@ -275,7 +278,7 @@ class CalculatorServiceTests {
 	}
 
 	/**
-	 * 除数が 0 の場合に {@link IllegalArgumentException} が送出されることを検証する。
+	 * 除数が {@code Integer.MAX_VALUE} の場合の絶対値境界での商を検証する。
 	 */
 	@Test
 	void dividesByMaximumIntAtTheMagnitudeBoundary() {
@@ -290,6 +293,9 @@ class CalculatorServiceTests {
 		assertEquals(-1, minimumDividendQuotient);
 	}
 
+	/**
+	 * 除数が 0 の場合に {@link IllegalArgumentException} が送出されることを検証する。
+	 */
 	@Test
 	void rejectsZeroDivisor() {
 		assertThrows(IllegalArgumentException.class, () -> calculator.divide(1, 0));
